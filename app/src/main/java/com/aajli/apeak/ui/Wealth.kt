@@ -26,12 +26,14 @@ import com.aajli.apeak.util.Money
 fun OverviewScreen(vm: OverviewViewModel, backupVm: BackupViewModel, onSettings: () -> Unit) {
     val s by vm.state.collectAsState()
     val cur by vm.settings.currency.collectAsState()
+    val hidden by vm.settings.privacy.collectAsState()
     Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             ApeakMark(Modifier.size(28.dp))
             Spacer(Modifier.width(8.dp))
             Text(stringResource(R.string.nav_overview), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+            IconBtn(if (hidden) Ico.EyeOff else Ico.Eye, { vm.settings.setPrivacy(!hidden) })
             IconBtn(Ico.Settings, onSettings)
         }
         if (s.ready) {

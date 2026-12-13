@@ -21,7 +21,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-enum class Ico { Overview, Bank, Stocks, Calendar, Settings, Back, Edit, Delete, Add, Minus, Up, Down, Percent, Coin, Close, Prev, Next, Refresh, Chart, List }
+enum class Ico { Overview, Bank, Stocks, Calendar, Settings, Back, Edit, Delete, Add, Minus, Up, Down, Percent, Coin, Close, Prev, Next, Refresh, Chart, List, Eye, EyeOff, Lock }
 
 /** Outline icons drawn on a 24x24 grid. They take the current content color by default. */
 @Composable
@@ -75,6 +75,16 @@ fun AppIcon(ico: Ico, modifier: Modifier = Modifier.size(24.dp), tint: Color = L
             Ico.Refresh -> { drawArc(tint, 40f, 270f, false, o(4f, 4f), Size(16f * k, 16f * k), style = sw); poly(16.5f, 2f, 17.1f, 5.9f, 21f, 5.2f) }
             Ico.Chart -> { box(5f, 12f, 3.5f, 8f, 1f); box(10.5f, 7f, 3.5f, 13f, 1f); box(16f, 3.5f, 3.5f, 16.5f, 1f) }
             Ico.List -> { line(9f, 6f, 20f, 6f); line(9f, 12f, 20f, 12f); line(9f, 18f, 20f, 18f); ring(5f, 6f, 0.8f); ring(5f, 12f, 0.8f); ring(5f, 18f, 0.8f) }
+            Ico.Eye, Ico.EyeOff -> {
+                val e = Path()
+                e.moveTo(2f * k, 12f * k)
+                e.quadraticBezierTo(12f * k, 3.5f * k, 22f * k, 12f * k)
+                e.quadraticBezierTo(12f * k, 20.5f * k, 2f * k, 12f * k)
+                drawPath(e, tint, style = sw)
+                ring(12f, 12f, 3f)
+                if (ico == Ico.EyeOff) line(4f, 4f, 20f, 20f)
+            }
+            Ico.Lock -> { box(5f, 11f, 14f, 10f, 2f); line(8f, 11f, 8f, 8f); line(16f, 11f, 16f, 8f); drawArc(tint, 180f, 180f, false, o(8f, 4f), Size(8f * k, 8f * k), style = sw) }
         }
     }
 }

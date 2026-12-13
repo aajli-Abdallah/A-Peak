@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.0.01 (correction of 2.0.0)
+- Build fix: app/build.gradle.kts used `java.util.Properties`, which fails in a Gradle Kotlin script ("Unresolved reference: util") because `java` is Gradle's own extension there. Now `import java.util.Properties` at the top of the file. Found and fixed by the owner when building 2.0.0.
+- No app code changes.
+
+## 2.0.0 - security release
+- App lock: PIN (4 to 12 digits, stored only as a Keystore-keyed HMAC), growing waits after wrong PINs, optional fingerprint or face, auto-lock (immediately, 1 minute, 5 minutes), own number pad lock screen. Nothing of the app is composed while locked.
+- Privacy mode: hides all amounts everywhere (eye icon on the Overview, switch in Settings).
+- Hide in recent apps and block screenshots (on by default).
+- Setting "Always protect shared backups with a password" (on by default) removes the plain-sharing button.
+- Release signing configuration (keystore.properties) and RELEASE.md with the one-time reinstall steps. applicationId unchanged.
+- MainActivity is now a FragmentActivity (needed by BiometricPrompt). New dependencies: androidx.biometric, androidx.fragment.
+- Unit tests for PIN rules, lockout timing and auto-lock timing.
+
 ## 1.3.61
 - Stocks: brokers, account names, stocks and sectors are entries with their own details (broker website and note, account note, stock sector and note), entered once in the Lists screen (new Sectors tab).
 - Sector is now a pick-or-add list in the stock form; picking a stock fills its sector; picking a broker shows its details.

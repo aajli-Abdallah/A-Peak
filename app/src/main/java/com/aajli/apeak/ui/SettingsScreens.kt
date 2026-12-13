@@ -25,6 +25,7 @@ import com.aajli.apeak.BackupViewModel
 import com.aajli.apeak.BanksViewModel
 import com.aajli.apeak.ExpensesViewModel
 import com.aajli.apeak.OverviewViewModel
+import com.aajli.apeak.SecurityViewModel
 import com.aajli.apeak.R
 import com.aajli.apeak.data.Tx
 import com.aajli.apeak.util.CURRENCIES
@@ -32,7 +33,7 @@ import com.aajli.apeak.util.CURRENCIES
 private fun launch(ctx: Context, i: Intent) { try { ctx.startActivity(i) } catch (e: ActivityNotFoundException) { } }
 
 @Composable
-fun SettingsScreen(vm: BackupViewModel, onBack: () -> Unit, onManage: () -> Unit) {
+fun SettingsScreen(vm: BackupViewModel, securityVm: SecurityViewModel, onBack: () -> Unit, onManage: () -> Unit) {
     val ctx = LocalContext.current
     val currency by vm.settings.currency.collectAsState()
     val theme by vm.settings.theme.collectAsState()
@@ -61,6 +62,7 @@ fun SettingsScreen(vm: BackupViewModel, onBack: () -> Unit, onManage: () -> Unit
             Switch(checked = dynamic, onCheckedChange = { vm.settings.setDynamic(it) }, enabled = Build.VERSION.SDK_INT >= 31)
         }
         OutlinedButton(onClick = onManage, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.manage)) }
+        SecuritySection(securityVm)
         BackupSection(vm)
 
         Card(Modifier.fillMaxWidth()) {

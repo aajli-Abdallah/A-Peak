@@ -1,6 +1,7 @@
 package com.aajli.apeak.data
 
 import android.content.Context
+import com.aajli.apeak.util.Privacy
 import androidx.room.*
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
@@ -91,6 +92,16 @@ class SettingsStore private constructor(ctx: Context) {
     val currency: StateFlow<String> = _currency
     val theme: StateFlow<String> = _theme
     val dynamic: StateFlow<Boolean> = _dynamic
+    private val _privacy = MutableStateFlow(p.getBoolean("privacy", false))
+    private val _secure = MutableStateFlow(p.getBoolean("secureScreen", true))
+    private val _requireEnc = MutableStateFlow(p.getBoolean("requireEncrypted", true))
+    val privacy: StateFlow<Boolean> = _privacy
+    val secureScreen: StateFlow<Boolean> = _secure
+    val requireEncrypted: StateFlow<Boolean> = _requireEnc
+    init { Privacy.hidden = _privacy.value }
+    fun setPrivacy(v: Boolean) { p.edit().putBoolean("privacy", v).apply(); _privacy.value = v; Privacy.hidden = v }
+    fun setSecureScreen(v: Boolean) { p.edit().putBoolean("secureScreen", v).apply(); _secure.value = v }
+    fun setRequireEncrypted(v: Boolean) { p.edit().putBoolean("requireEncrypted", v).apply(); _requireEnc.value = v }
     private val _lastShared = MutableStateFlow(p.getLong("lastShared", 0L))
     private val _remindAfter = MutableStateFlow(p.getLong("remindAfter", 0L))
     val lastShared: StateFlow<Long> = _lastShared

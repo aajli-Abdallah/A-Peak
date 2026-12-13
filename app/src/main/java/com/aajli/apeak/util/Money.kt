@@ -20,6 +20,7 @@ object Money {
     }
 
     fun format(minor: Long, currency: String): String {
+        if (Privacy.hidden) return Privacy.MASK
         val nf = NumberFormat.getCurrencyInstance()
         try { nf.currency = Currency.getInstance(currency) } catch (e: Exception) { }
         nf.minimumFractionDigits = 2

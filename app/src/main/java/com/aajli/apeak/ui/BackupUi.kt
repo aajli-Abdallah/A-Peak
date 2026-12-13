@@ -70,6 +70,7 @@ fun ExportDialog(vm: BackupViewModel, onDismiss: () -> Unit) {
     var pw by remember { mutableStateOf("") }
     var pw2 by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
+    val requireEnc by vm.settings.requireEncrypted.collectAsState()
     val ok = pw.length >= 8 && pw == pw2
     AlertDialog(
         onDismissRequest = { if (!busy) onDismiss() },
@@ -91,7 +92,7 @@ fun ExportDialog(vm: BackupViewModel, onDismiss: () -> Unit) {
         },
         dismissButton = {
             Row {
-                TextButton(enabled = !busy, onClick = { scope.launch { busy = true; shareBackup(ctx, vm, null); onDismiss() } }) {
+                if (!requireEnc) TextButton(enabled = !busy, onClick = { scope.launch { busy = true; shareBackup(ctx, vm, null); onDismiss() } }) {
                     Text(stringResource(R.string.export_plain), color = MaterialTheme.colorScheme.error)
                 }
                 TextButton(enabled = !busy, onClick = onDismiss) { Text(stringResource(R.string.cancel)) }

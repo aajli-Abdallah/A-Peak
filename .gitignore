@@ -3,4 +3,7 @@
 build/
 local.properties
 .idea/
-.kotlin/
+keystore.properties
+*.jks
+*.keystore
+docs/RELEASE.md

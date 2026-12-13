@@ -378,4 +378,34 @@
     <string name="lookup_note">Note</string>
     <string name="security_note">Note about this stock</string>
     <string name="update_existing">Also update accounts and stocks that use this name</string>
+    <!-- 2.0.0 -->
+    <string name="security_title">Security</string>
+    <string name="app_lock">App lock (PIN)</string>
+    <string name="change_pin">Change PIN</string>
+    <string name="auto_lock">Lock after leaving the app</string>
+    <string name="lock_immediately">Immediately</string>
+    <string name="lock_1min">After 1 minute</string>
+    <string name="lock_5min">After 5 minutes</string>
+    <string name="use_biometric">Unlock with fingerprint or face</string>
+    <string name="biometric_unavailable">Not available on this phone</string>
+    <string name="privacy_mode">Hide amounts</string>
+    <string name="privacy_hint">Shows •••• instead of amounts. Quick switch: eye icon on the Overview.</string>
+    <string name="secure_screen">Hide in recent apps and block screenshots</string>
+    <string name="require_encrypted">Always protect shared backups with a password</string>
+    <string name="pin_forget_warning">A forgotten PIN cannot be recovered. The only way back in is to clear the app data, which deletes everything. Keep a password-protected backup.</string>
+    <string name="set_pin_title">Set your PIN</string>
+    <string name="set_pin_hint">Choose 4 to 12 digits.</string>
+    <string name="pin_label">PIN</string>
+    <string name="pin_repeat">Repeat PIN</string>
+    <string name="pin_invalid">Use 4 to 12 digits.</string>
+    <string name="pin_mismatch">The two PINs do not match.</string>
+    <string name="verify_pin_title">Enter your PIN</string>
+    <string name="pin_wrong">Wrong PIN.</string>
+    <string name="pin_wait">Too many attempts. Try again in %1$d seconds.</string>
+    <string name="lock_enter_pin">Enter your PIN</string>
+    <string name="lock_use_biometric">Use fingerprint or face</string>
+    <string name="lock_forgot">Forgot PIN?</string>
+    <string name="lock_forgot_text">A forgotten PIN cannot be recovered. To get back in, clear the app data (Android Settings, Apps, A-Peak, Storage). This deletes all data and the lock; then install and restore your password-protected backup.</string>
+    <string name="lock_biometric_title">Unlock A-Peak</string>
+    <string name="lock_biometric_cancel">Use PIN</string>
 </resources>

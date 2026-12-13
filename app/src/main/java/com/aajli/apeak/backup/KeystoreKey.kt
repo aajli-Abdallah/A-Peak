@@ -23,4 +23,15 @@ object KeystoreKey {
         )
         return kg.generateKey()
     }
+
+    private const val HMAC_ALIAS = "apeak_pin_key"
+
+    /** HMAC key for the PIN check. It never leaves the Android Keystore, so a copied preferences file is not enough to guess a PIN. */
+    fun hmacKey(): SecretKey {
+        val ks = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
+        (ks.getKey(HMAC_ALIAS, null) as? SecretKey)?.let { return it }
+        val kg = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_HMAC_SHA256, "AndroidKeyStore")
+        kg.init(KeyGenParameterSpec.Builder(HMAC_ALIAS, KeyProperties.PURPOSE_SIGN).build())
+        return kg.generateKey()
+    }
 }
